@@ -1,0 +1,270 @@
+/* NcubeAdu - 커리큘럼 페이지 전용 스타일 */
+
+/* --- 헤더 섹션 --- */
+.curriculum-header {
+    position: relative;
+    padding-top: 13rem;
+    padding-bottom: 6rem;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    overflow: hidden;
+}
+.curriculum-header::before {
+    content: '';
+    position: absolute;
+    top: -40%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(225, 29, 72, 0.15) 0%, transparent 70%);
+    animation: headerGlow 8s ease-in-out infinite;
+}
+.curriculum-header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%; left: -5%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(225, 29, 72, 0.08) 0%, transparent 70%);
+    animation: headerGlow 10s ease-in-out infinite reverse;
+}
+@keyframes headerGlow {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.15); opacity: 1; }
+}
+.header-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 9999px;
+    background: rgba(225, 29, 72, 0.1);
+    border: 1px solid rgba(225, 29, 72, 0.25);
+    margin-bottom: 1.5rem;
+}
+.header-label .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #e11d48;
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+}
+.header-course-card {
+    padding: 1.75rem;
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    transition: all 0.4s ease;
+}
+.header-course-card:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(225, 29, 72, 0.2);
+    transform: translateY(-2px);
+}
+.header-course-card--premium {
+    border-color: rgba(225, 29, 72, 0.15);
+    background: rgba(225, 29, 72, 0.04);
+}
+.header-tag {
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.375rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* --- Course 섹션 공통 --- */
+.course-section { padding: 6rem 1.5rem; }
+.course-level-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 2rem;
+}
+
+/* --- 강의 카드 (Course 01) --- */
+.lecture-card {
+    position: relative;
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.75rem 2rem;
+    border-radius: 1.25rem;
+    background: white;
+    border: 1px solid #f1f5f9;
+    transition: all 0.4s cubic-bezier(0.21, 0.6, 0.35, 1);
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+}
+.lecture-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: transparent;
+    border-radius: 3px;
+    transition: background 0.3s ease;
+}
+.lecture-card:hover {
+    transform: translateY(-4px) translateX(4px);
+    box-shadow: 0 20px 40px -12px rgba(225, 29, 72, 0.1), 0 4px 12px rgba(0, 0, 0, 0.04);
+    border-color: rgba(225, 29, 72, 0.15);
+}
+.lecture-card:hover::before {
+    background: linear-gradient(to bottom, #e11d48, #be123c);
+}
+.lecture-number {
+    flex-shrink: 0;
+    width: 3rem; height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.875rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: #cbd5e1;
+    transition: all 0.3s ease;
+}
+.lecture-card:hover .lecture-number {
+    background: rgba(225, 29, 72, 0.08);
+    border-color: rgba(225, 29, 72, 0.2);
+    color: #e11d48;
+}
+.lecture-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.5rem;
+    transition: color 0.3s ease;
+}
+.lecture-card:hover .lecture-title { color: #e11d48; }
+.lecture-desc {
+    font-size: 0.85rem;
+    color: #64748b;
+    line-height: 1.7;
+}
+.lecture-arrow {
+    position: absolute;
+    right: 1.5rem; top: 50%;
+    transform: translateY(-50%) translateX(-4px);
+    opacity: 0;
+    color: #e11d48;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+.lecture-card:hover .lecture-arrow {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+
+/* --- 프리미엄 카드 (Course 02) --- */
+.premium-card {
+    position: relative;
+    text-align: left;
+    padding: 2.5rem;
+    border-radius: 1.75rem;
+    background: white;
+    border: 1px solid #e2e8f0;
+    transition: all 0.4s cubic-bezier(0.21, 0.6, 0.35, 1);
+    cursor: pointer;
+    overflow: hidden;
+}
+.premium-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, transparent);
+    transition: background 0.4s ease;
+}
+.premium-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.1);
+}
+.premium-card:hover::after {
+    background: linear-gradient(90deg, #e11d48, #f43f5e);
+}
+.premium-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+.premium-tag {
+    padding: 0.3rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.6rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+.premium-number {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #e2e8f0;
+    transition: color 0.3s ease;
+}
+.premium-card:hover .premium-number { color: #e11d48; }
+.premium-card-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 0.75rem;
+    line-height: 1.5;
+}
+.premium-card-desc {
+    font-size: 0.9rem;
+    color: #64748b;
+    line-height: 1.7;
+}
+
+/* --- 하이라이트 카드 --- */
+.premium-card.highlight {
+    border: 2px solid #e11d48;
+    box-shadow: 0 8px 32px -8px rgba(225, 29, 72, 0.2);
+}
+.premium-card.highlight:hover {
+    box-shadow: 0 24px 48px -12px rgba(225, 29, 72, 0.25);
+}
+.highlight-badge {
+    position: absolute;
+    top: -0.75rem; right: 2rem;
+    padding: 0.4rem 1rem;
+    background: #e11d48;
+    color: white;
+    font-size: 0.6rem;
+    font-weight: 800;
+    border-radius: 9999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.4);
+}
+
+/* --- 애니메이션 --- */
+.fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- 반응형 --- */
+@media (max-width: 768px) {
+    .curriculum-header { padding-top: 7rem; padding-bottom: 4rem; }
+    .lecture-card { padding: 1.25rem 1.5rem; }
+    .lecture-arrow { display: none; }
+    .premium-card { padding: 1.75rem; }
+}

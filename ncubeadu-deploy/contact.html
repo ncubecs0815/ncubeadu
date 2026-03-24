@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NcubeAdu - 문의하기</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#e11d48',
+                        'primary-dark': '#be123c',
+                        secondary: '#4b5563',
+                        subtle: '#f9fafb',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap');
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+        }
+
+        /* ── 폼 입력 ── */
+        .form-input {
+            width: 100%;
+            padding: 10px 14px;
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #0f172a;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            font-family: inherit;
+        }
+        .form-input::placeholder { color: #cbd5e1; font-weight: 400; }
+        .form-input:focus {
+            background: #fff;
+            border-color: #e11d48;
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.09);
+        }
+        select.form-input { appearance: none; cursor: pointer; }
+
+        /* ── select 화살표 ── */
+        .select-wrap { position: relative; }
+        .select-wrap::after {
+            content: '';
+            position: absolute;
+            right: 14px;
+            top: 47%;
+            width: 7px;
+            height: 7px;
+            border-right: 1.5px solid #94a3b8;
+            border-bottom: 1.5px solid #94a3b8;
+            transform: translateY(-50%) rotate(45deg);
+            pointer-events: none;
+        }
+
+        /* ── 유효성 에러 ── */
+        .field-wrap { display: flex; flex-direction: column; }
+        .field-error {
+            display: block;
+            margin-top: 4px;
+            min-height: 14px;
+            margin-left: 2px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #e11d48;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .field-error.show { opacity: 1; }
+        .field-invalid {
+            border-color: #fecdd3 !important;
+            background: #fff1f2 !important;
+        }
+
+        /* ── 라벨 ── */
+        .field-label {
+            display: block;
+            font-size: 9.5px;
+            font-weight: 800;
+            color: #94a3b8;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            margin-left: 2px;
+        }
+
+        /* ── 연락처 칩 ── */
+        .info-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px 6px 8px;
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+        }
+        .info-chip-icon {
+            width: 26px;
+            height: 26px;
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* ── 제출 버튼 ── */
+        .submit-btn {
+            width: 100%;
+            padding: 12px 20px;
+            background: #e11d48;
+            color: white;
+            font-size: 13.5px;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 16px rgba(225, 29, 72, 0.25);
+            font-family: inherit;
+        }
+        .submit-btn:hover {
+            background: #be123c;
+            box-shadow: 0 6px 20px rgba(225, 29, 72, 0.35);
+            transform: translateY(-1px);
+        }
+        .submit-btn:active { transform: scale(0.99); }
+
+        /* ── 카드 진입 애니메이션 ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .card-in { animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+        /* ── 구분선 ── */
+        .soft-divider {
+            height: 1px;
+            background: #f1f5f9;
+            margin: 13px 0;
+        }
+
+        /* ── 뱃지 ── */
+        .page-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 10px;
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 800;
+            color: #e11d48;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+    </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LGYMYS92MC"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-LGYMYS92MC');
+    </script>
+</head>
+
+<body class="text-slate-900">
+
+    <!-- ── 네비게이션 ── -->
+    <nav class="fixed top-0 w-full bg-white z-50 border-b border-slate-100" style="height:120px; overflow:hidden;">
+        <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+            <a href="index.html" class="flex items-center" style="height:100%; overflow:hidden;">
+                <img src="img/logo.png" alt="NcubeAdu"
+                    style="height:100%; width:auto;"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="text-xl font-black tracking-tight text-slate-900 hidden">NcubeAdu</span>
+            </a>
+            <div class="hidden md:flex items-center gap-10">
+                <a href="index.html" class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors">소개</a>
+                <a href="curriculum.html" class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors">교육과정</a>
+                <a href="reviews.html" class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors">수강후기</a>
+        <a href="faq.html" class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors">FAQ</a>
+                <a href="contact.html" class="text-sm font-semibold text-primary transition-colors">문의하기</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ── 메인 콘텐츠 ── -->
+    <main style="min-height: calc(100vh - 120px); display:flex; align-items:center; justify-content:center; padding: 40px 16px; padding-top: 160px; position:relative; overflow:hidden;">
+        <!-- 배경 이미지 + 오버레이 -->
+        <div style="position:absolute; inset:0; z-index:0;">
+            <img src="img/hero_ai.png" alt="" style="width:100%; height:100%; object-fit:cover; object-position:center;">
+            <div style="position:absolute; inset:0; background:rgba(15,23,42,0.62); backdrop-filter:blur(2px);"></div>
+        </div>
+
+        <!-- 단일 카드 패널 -->
+        <div class="card-in w-full max-w-[520px] bg-white rounded-3xl border border-slate-100
+                    shadow-[0_24px_60px_-8px_rgba(0,0,0,0.35),_0_4px_16px_-2px_rgba(0,0,0,0.2)]
+                    px-8 py-6" style="position:relative; z-index:1;">
+
+            <!-- ── 헤더 ── -->
+            <div class="mb-4">
+                <h1 class="text-2xl font-black text-slate-900 mb-1.5 leading-tight tracking-tight">
+                    상담 신청
+                </h1>
+                <p class="text-[13px] text-slate-400 leading-relaxed">
+                    아래 정보를 입력하시면 전문 상담을 빠르게 안내 드리겠습니다.
+                </p>
+            </div>
+
+            <!-- ── 연락처 정보 ── -->
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+                <!-- 이메일 -->
+                <div style="display:flex; align-items:center; gap:9px;">
+                    <span class="material-symbols-outlined text-primary" style="font-size:19px;">alternate_email</span>
+                    <span style="font-size:14px; font-weight:600; color:#334155;">bbabb2627@ncubeworld.com</span>
+                </div>
+                <!-- 소셜 아이콘 -->
+                <div style="display:flex; align-items:center; gap:18px;">
+                    <a href="https://www.youtube.com/@NcubeAdu" target="_blank" rel="noopener noreferrer" title="YouTube" style="display:inline-flex; text-decoration:none; opacity:0.45; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.45'">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="#e11d48" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.threads.net/@ncubecs0815" target="_blank" rel="noopener noreferrer" title="Threads" style="display:inline-flex; text-decoration:none; opacity:0.45; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.45'">
+                        <svg width="20" height="20" viewBox="0 0 192 192" fill="#0f172a" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.141-23.82 1.372-39.134 15.265-38.105 34.569.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.051-7.484-51.24-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.332C56.926 24.458 74.168 17.143 96.977 16.974c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.007 0h-.06C68.754.195 47.189 9.65 32.884 28.113 20.167 44.605 13.702 67.737 13.473 96c.229 28.263 6.694 51.395 19.411 67.887 14.305 18.463 35.87 27.918 64.113 28.113h.06c25.176-.173 43.003-6.795 57.568-21.349 19.109-19.096 18.535-43.048 12.238-57.764-4.383-10.212-12.783-18.396-25.326-23.9Zm-44.108 42.94c-10.443.569-21.317-4.099-21.913-14.132-.433-7.542 5.35-15.956 22.63-16.951 1.982-.114 3.93-.169 5.848-.169 6.447 0 12.466.601 17.87 1.77-2.032 25.375-14.461 28.888-24.435 29.482Z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="soft-divider"></div>
+
+            <!-- ── 폼 ── -->
+            <form id="contact-form" novalidate>
+                <!-- 허니팟: 사람 눈에 안 보이는 필드, 봇이 채우면 전송 차단 -->
+                <input type="text" name="_honey" value="" autocomplete="off" tabindex="-1" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;" aria-hidden="true" />
+
+                <!-- 성함 + 연락처 -->
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+                    <div class="field-wrap">
+                        <label class="field-label">성함</label>
+                        <input type="text" name="name" class="form-input"
+                            placeholder="홍길동" required />
+                        <span class="field-error">성함을 입력해주세요.</span>
+                    </div>
+                    <div class="field-wrap">
+                        <label class="field-label">연락처</label>
+                        <input type="tel" name="phone" class="form-input"
+                            placeholder="010-0000-0000" required />
+                        <span class="field-error">연락처를 입력해주세요.</span>
+                    </div>
+                </div>
+
+                <!-- 이메일 + 문의유형 -->
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+                    <div class="field-wrap">
+                        <label class="field-label">이메일</label>
+                        <input type="email" name="email" class="form-input"
+                            placeholder="example@email.com" required />
+                        <span class="field-error">이메일을 입력해주세요.</span>
+                    </div>
+                    <div class="field-wrap">
+                        <label class="field-label">문의 유형</label>
+                        <div class="select-wrap">
+                            <select name="course_type" class="form-input" required>
+                                <option value="">과정 선택</option>
+                                <option value="초급 과정">초급 과정</option>
+                                <option value="심화 과정">심화 과정</option>
+                                <option value="단체/기업 교육">단체/기업 교육</option>
+                                <option value="협업 제안">협업 제안</option>
+                                <option value="강사 교육 수강">강사 교육 수강</option>
+                                <option value="기타 문의">기타 문의</option>
+                            </select>
+                        </div>
+                        <span class="field-error">문의 유형을 선택해주세요.</span>
+                    </div>
+                </div>
+
+                <!-- 상세 내용 -->
+                <div class="field-wrap" style="margin-bottom:16px;">
+                    <label class="field-label">상세 내용</label>
+                    <textarea name="message" rows="3" class="form-input" style="resize:none;"
+                        placeholder="문의하실 내용을 자유롭게 입력해주세요." required></textarea>
+                    <span class="field-error">상세 내용을 입력해주세요.</span>
+                </div>
+
+                <!-- 제출 버튼 -->
+                <button type="submit" id="submit-btn" class="submit-btn">
+                    <span class="material-symbols-outlined" style="font-size:17px; font-variation-settings:'FILL' 1;">send</span>
+                    상담 신청하기
+                </button>
+
+            </form>
+
+        </div>
+    </main><!-- /main (배경 div 포함) -->
+
+    <!-- ── 푸터 (index.html과 동일) ── -->
+    <footer class="bg-slate-950 text-white py-24 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20 text-center md:text-left">
+                <div class="col-span-1 md:col-span-2">
+                    <img src="img/logo.png" alt="NcubeAdu" style="height:120px; width:auto; margin-bottom:2rem; object-fit:contain;" />
+                    <p class="text-slate-500 text-sm leading-relaxed max-w-sm mx-auto md:mx-0">
+                        단순 AI 툴 설명을 넘어선 실제적 성취를 약속합니다.<br />
+                        NcubeAdu는 당신의 비즈니스 리터러시를 완성하는 파트너입니다.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white text-xs font-black uppercase tracking-widest mb-8">Platform</h4>
+                    <nav class="flex flex-col gap-4 text-slate-500 text-sm font-medium">
+                        <span class="text-slate-500 text-sm font-medium">About</span>
+                        <span class="text-slate-500 text-sm font-medium">Curriculum</span>
+                        <span class="text-slate-500 text-sm font-medium">Expert</span>
+                    </nav>
+                </div>
+                <div>
+                    <h4 class="text-white text-xs font-black uppercase tracking-widest mb-8">Support</h4>
+                    <nav class="flex flex-col gap-4 text-slate-500 text-sm font-medium">
+                        <span class="text-slate-500 text-sm font-medium">Consulting</span>
+                        <span class="text-slate-500 text-sm font-medium">Terms of Service</span>
+                        <span class="text-slate-500 text-sm font-medium">Privacy Policy</span>
+                    </nav>
+                </div>
+            </div>
+            <div class="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-[10px] font-bold text-slate-600 uppercase tracking-widest">
+                    © 2026 NcubeAdu. All rights reserved.
+                </p>
+                <div class="flex gap-8 opacity-40">
+                    <div class="w-8 h-8 rounded-full bg-white/10"></div>
+                    <div class="w-8 h-8 rounded-full bg-white/10"></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="js/contact-form.js"></script>
+
+    <!-- 유효성 검사 -->
+    <script>
+        (function () {
+            var form = document.getElementById('contact-form');
+            if (!form) return;
+            var inputs = form.querySelectorAll('[required]');
+            inputs.forEach(function (input) {
+                input.addEventListener('input', function () {
+                    if (input.validity.valid) clearError(input);
+                });
+                input.addEventListener('change', function () {
+                    if (input.validity.valid) clearError(input);
+                });
+            });
+            form.addEventListener('submit', function (e) {
+                var firstInvalid = null;
+                inputs.forEach(function (input) {
+                    if (!input.validity.valid) {
+                        showError(input);
+                        if (!firstInvalid) firstInvalid = input;
+                    } else {
+                        clearError(input);
+                    }
+                });
+                if (firstInvalid) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    firstInvalid.focus();
+                }
+            });
+            function showError(input) {
+                var wrap = input.closest('.field-wrap');
+                if (!wrap) return;
+                input.classList.add('field-invalid');
+                var msg = wrap.querySelector('.field-error');
+                if (msg) msg.classList.add('show');
+            }
+            function clearError(input) {
+                var wrap = input.closest('.field-wrap');
+                if (!wrap) return;
+                input.classList.remove('field-invalid');
+                var msg = wrap.querySelector('.field-error');
+                if (msg) msg.classList.remove('show');
+            }
+        })();
+    </script>
+</body>
+
+</html>

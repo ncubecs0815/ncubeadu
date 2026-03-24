@@ -1,0 +1,441 @@
+/* ============================================
+   AI문해력연구소 - 섹션별 스타일
+   ============================================ */
+
+/* --- 히어로 섹션 --- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-top: 80px;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, var(--color-accent-blue-glow) 0%, transparent 70%);
+    opacity: 0.4;
+    animation: pulse 8s ease-in-out infinite;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--color-accent-coral-glow) 0%, transparent 70%);
+    opacity: 0.3;
+    animation: pulse 10s ease-in-out infinite reverse;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 0.5;
+    }
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: rgba(255, 107, 107, 0.1);
+    border: 1px solid rgba(255, 107, 107, 0.25);
+    border-radius: 100px;
+    color: var(--color-accent-coral);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 28px;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 24px;
+    animation: fadeInUp 0.6s ease-out 0.1s both;
+}
+
+.hero-title .highlight {
+    background: linear-gradient(135deg, var(--color-accent-coral), #ff8a65);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-desc {
+    font-size: 1.1rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 36px;
+    line-height: 1.9;
+    animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 48px;
+    animation: fadeInUp 0.6s ease-out 0.3s both;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 32px;
+    animation: fadeInUp 0.6s ease-out 0.4s both;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-accent-blue);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin-top: 4px;
+}
+
+.hero-visual {
+    position: relative;
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+.hero-visual-card {
+    padding: 40px;
+    position: relative;
+}
+
+.hero-visual-card .visual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.visual-item {
+    padding: 20px;
+    border-radius: var(--radius-md);
+    background: rgba(79, 124, 255, 0.06);
+    border: 1px solid rgba(79, 124, 255, 0.1);
+    transition: var(--transition-base);
+}
+
+.visual-item:hover {
+    background: rgba(79, 124, 255, 0.12);
+    border-color: rgba(79, 124, 255, 0.25);
+}
+
+.visual-item .icon {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+}
+
+.visual-item h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.visual-item p {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- 핵심 메시지(안티하이프) 섹션 --- */
+.anti-hype {
+    background: var(--color-bg-secondary);
+    border-top: 1px solid var(--color-border-glass);
+    border-bottom: 1px solid var(--color-border-glass);
+}
+
+.anti-hype .container {
+    text-align: center;
+}
+
+.anti-hype-quote {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto 32px;
+}
+
+.anti-hype-quote .fake {
+    color: var(--color-accent-coral);
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+.anti-hype-desc {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.9;
+}
+
+/* --- 교육과정 섹션 --- */
+.curriculum .container {
+    text-align: center;
+}
+
+.curriculum-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 60px;
+}
+
+.course-card {
+    padding: 40px;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.course-card.popular {
+    border-color: rgba(255, 107, 107, 0.3);
+}
+
+.course-card.popular::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-accent-coral), #ff8a65);
+}
+
+.course-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.course-badge.popular-badge {
+    background: rgba(255, 107, 107, 0.15);
+    color: var(--color-accent-coral);
+}
+
+.course-badge.pro-badge {
+    background: rgba(79, 124, 255, 0.15);
+    color: var(--color-accent-blue);
+}
+
+.course-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.course-target {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-bottom: 24px;
+}
+
+.course-list {
+    margin-bottom: 32px;
+}
+
+.course-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.course-list li:last-child {
+    border-bottom: none;
+}
+
+.course-list li::before {
+    content: '✓';
+    color: var(--color-accent-blue);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.course-meta {
+    display: flex;
+    gap: 20px;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin-bottom: 28px;
+}
+
+.course-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* --- 이력 소개 섹션 --- */
+.profile {
+    background: var(--color-bg-secondary);
+}
+
+.profile .container {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.profile-photo-area {
+    position: relative;
+}
+
+.profile-photo {
+    width: 100%;
+    aspect-ratio: 3/4;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, rgba(79, 124, 255, 0.2), rgba(255, 107, 107, 0.1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    border: 1px solid var(--color-border-glass);
+}
+
+.profile-stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.profile-stat {
+    text-align: center;
+    padding: 16px 8px;
+}
+
+.profile-stat .value {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--color-accent-blue);
+}
+
+.profile-stat .label {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-top: 4px;
+}
+
+.profile-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.profile-role {
+    font-size: 0.9rem;
+    color: var(--color-accent-blue);
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.profile-philosophy {
+    padding: 24px;
+    margin-bottom: 32px;
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+    border-left: 3px solid var(--color-accent-coral);
+}
+
+.timeline {
+    margin-top: 16px;
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 28px;
+    padding-bottom: 28px;
+    border-left: 2px solid rgba(79, 124, 255, 0.2);
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-accent-blue);
+    box-shadow: 0 0 12px var(--color-accent-blue-glow);
+}
+
+.timeline-item h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.timeline-item p {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>NcubeAdu - 수강 후기</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link href="css/stitch-custom.css" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#e11d48', 'primary-dark': '#be123c', secondary: '#4b5563', subtle: '#f9fafb' },
+          fontFamily: { sans: ['Inter', 'Noto Sans KR', 'sans-serif'] },
+        },
+      },
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+    * { font-family: 'Inter', 'Noto Sans KR', sans-serif; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .bubble {
+      position: relative;
+      background: #fff;
+      border-radius: 0 18px 18px 18px;
+      padding: 16px 20px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+    }
+
+    .rating-bar-fill {
+      height: 8px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #e11d48, #fb7185);
+      transition: width 1s ease;
+    }
+
+    .before-after-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+  </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LGYMYS92MC"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-LGYMYS92MC');
+    </script>
+</head>
+
+<body class="bg-white text-slate-900">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full bg-white z-50 border-b border-slate-100" style="height:120px; overflow:hidden;">
+    <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+      <a href="index.html" class="flex items-center" style="height:100%; overflow:hidden;">
+        <img src="img/logo.png" alt="NcubeAdu" style="height:100%; width:auto;"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <span class="text-xl font-black tracking-tight text-slate-900 hidden">NcubeAdu</span>
+      </a>
+      <div class="hidden md:flex items-center gap-10">
+        <a href="index.html" class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors">소개</a>
+        <a href="curriculum.html" class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors">교육과정</a>
+        <a href="reviews.html" class="text-sm font-semibold text-primary transition-colors">수강후기</a>
+        <a href="faq.html" class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors">FAQ</a>
+        <a href="contact.html" class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors">문의하기</a>
+      </div>
+      <button class="md:hidden p-2" id="mobileToggle" aria-label="메뉴 열기">
+        <span class="material-symbols-outlined" id="mobileToggleIcon">menu</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 모바일 메뉴 패널 -->
+  <div id="mobileMenu" class="fixed top-0 left-0 w-full z-40 bg-white border-b border-slate-100 shadow-lg transition-all duration-300 ease-in-out" style="transform:translateY(-100%); padding-top:120px;">
+    <nav class="flex flex-col px-6 pb-6 gap-1">
+      <a href="index.html"      class="py-3 px-4 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">소개</a>
+      <a href="curriculum.html" class="py-3 px-4 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">교육과정</a>
+      <a href="reviews.html"    class="py-3 px-4 rounded-xl text-sm font-semibold text-primary bg-rose-50">수강후기</a>
+            <a href="faq.html"        class="py-3 px-4 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">FAQ</a>
+      <a href="contact.html"    class="py-3 px-4 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">문의하기</a>
+    </nav>
+  </div>
+
+
+  <!-- ① HERO: 평점 요약 + 분포 -->
+  <section class="relative text-white overflow-hidden" style="padding-top:120px;">
+    <!-- 배경 이미지 -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600&q=80"
+           alt="교육 현장"
+           class="w-full h-full object-cover object-center" />
+      <!-- 다크 오버레이 -->
+      <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(9,9,15,0.88) 0%, rgba(30,10,20,0.82) 100%); backdrop-filter: blur(1px);"></div>
+    </div>
+    <div class="relative z-10 max-w-4xl mx-auto px-6 py-20">
+      <div class="reveal text-center mb-16">
+        <p class="text-white/30 text-xs font-bold tracking-[0.5em] uppercase mb-6">Reviews</p>
+        <h1 style="font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight:900; line-height:1.55; letter-spacing:-0.01em;">
+          배운 것이 곧<br />
+          <span style="color:#e11d48;">현실이 된 사람들</span>의<br />
+          이야기
+        </h1>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-12 items-center reveal">
+        <!-- 평균 평점 -->
+        <div class="text-center">
+          <p class="text-8xl font-black text-white leading-none">4.9</p>
+          <p class="text-yellow-400 text-2xl mt-2">★★★★★</p>
+          <p class="text-slate-500 text-xs mt-3 uppercase tracking-widest font-bold">평균 평점</p>
+          <div class="flex justify-center gap-10 mt-8">
+            <div>
+              <p class="text-2xl font-black text-white">98%</p>
+              <p class="text-slate-500 text-[11px] mt-1 font-bold">재수강 의향</p>
+            </div>
+            <div class="border-l border-white/10 pl-10">
+              <p class="text-2xl font-black text-white">100+</p>
+              <p class="text-slate-500 text-[11px] mt-1 font-bold">누적 수강생</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 평점 분포 바 -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="text-yellow-400 text-xs w-14 text-right shrink-0">★★★★★</span>
+            <div class="flex-1 bg-white/10 rounded-full h-2"><div class="rating-bar-fill" style="width:89%"></div></div>
+            <span class="text-slate-400 text-xs w-8 shrink-0">89%</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-yellow-400 text-xs w-14 text-right shrink-0">★★★★</span>
+            <div class="flex-1 bg-white/10 rounded-full h-2"><div class="rating-bar-fill" style="width:9%"></div></div>
+            <span class="text-slate-400 text-xs w-8 shrink-0">9%</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-yellow-400 text-xs w-14 text-right shrink-0">★★★</span>
+            <div class="flex-1 bg-white/10 rounded-full h-2"><div class="rating-bar-fill" style="width:2%"></div></div>
+            <span class="text-slate-400 text-xs w-8 shrink-0">2%</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-slate-600 text-xs w-14 text-right shrink-0">★★</span>
+            <div class="flex-1 bg-white/10 rounded-full h-2"><div class="rating-bar-fill" style="width:0%"></div></div>
+            <span class="text-slate-600 text-xs w-8 shrink-0">0%</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-slate-600 text-xs w-14 text-right shrink-0">★</span>
+            <div class="flex-1 bg-white/10 rounded-full h-2"><div class="rating-bar-fill" style="width:0%"></div></div>
+            <span class="text-slate-600 text-xs w-8 shrink-0">0%</span>
+          </div>
+          <p class="text-slate-500 text-[10px] pt-2">*실제 수강생 후기 기준</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ② 핵심 한 줄 후기 3개 (임팩트 카드) -->
+  <section class="bg-slate-50 py-20 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <p class="text-xs font-black uppercase tracking-[0.3em] text-primary mb-2">Most Resonated</p>
+        <h2 class="text-2xl md:text-3xl font-black">가장 많이 공감한 한 마디</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 reveal">
+        <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm">
+          <p class="text-3xl text-primary font-black mb-4">"</p>
+          <p class="text-slate-800 font-bold text-base leading-snug mb-6">배우는 즉시 쓸 수 있어서, 수업이 끝나기도 전에 업무에 적용했어요.</p>
+          <div class="flex items-center gap-2 pt-4 border-t border-slate-100">
+            <div class="w-7 h-7 rounded-full bg-rose-100 flex items-center justify-center text-primary font-black text-xs shrink-0">이</div>
+            <div>
+              <p class="text-xs font-bold text-slate-700">이**</p>
+              <p class="text-[10px] text-slate-400">기획자 · 대기업</p>
+            </div>
+            <span class="ml-auto text-yellow-400 text-xs">★★★★★</span>
+          </div>
+        </div>
+        <div class="bg-slate-950 rounded-2xl p-8 shadow-xl">
+          <p class="text-3xl text-primary font-black mb-4">"</p>
+          <p class="text-white font-bold text-base leading-snug mb-6">AI를 경쟁자가 아니라 조수로 보게 됐어요. 워크플로가 완전히 바뀌었습니다.</p>
+          <div class="flex items-center gap-2 pt-4 border-t border-white/10">
+            <div class="w-7 h-7 rounded-full bg-rose-900/40 flex items-center justify-center text-primary font-black text-xs shrink-0">윤</div>
+            <div>
+              <p class="text-xs font-bold text-white">윤**</p>
+              <p class="text-[10px] text-slate-500">카피라이터 · 광고대행사</p>
+            </div>
+            <span class="ml-auto text-yellow-400 text-xs">★★★★★</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm">
+          <p class="text-3xl text-primary font-black mb-4">"</p>
+          <p class="text-slate-800 font-bold text-base leading-snug mb-6">비개발자인데도 어렵지 않았어요. 실습이 전부 내 업무 이야기라서 지루할 틈이 없었어요.</p>
+          <div class="flex items-center gap-2 pt-4 border-t border-slate-100">
+            <div class="w-7 h-7 rounded-full bg-rose-100 flex items-center justify-center text-primary font-black text-xs shrink-0">박</div>
+            <div>
+              <p class="text-xs font-bold text-slate-700">박**</p>
+              <p class="text-[10px] text-slate-400">HR 담당자 · 중견기업</p>
+            </div>
+            <span class="ml-auto text-yellow-400 text-xs">★★★★★</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ③ 수강 전 → 후 변화 카드 -->
+  <section class="bg-white py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <p class="text-xs font-black uppercase tracking-[0.3em] text-primary mb-2">Before → After</p>
+        <h2 class="text-2xl md:text-3xl font-black">수강 전과 후, 무엇이 달라졌나요?</h2>
+      </div>
+      <div class="space-y-5 reveal">
+
+        <div class="before-after-card grid md:grid-cols-2">
+          <div class="p-6 bg-slate-50 border-b md:border-b-0 md:border-r border-slate-100">
+            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Before</p>
+            <p class="text-slate-500 text-sm leading-relaxed">"AI 도구를 써보려 했는데 어디서부터 시작해야 할지 몰라 유튜브만 보다가 포기했어요."</p>
+          </div>
+          <div class="p-6 bg-rose-50">
+            <p class="text-[10px] font-black uppercase tracking-widest text-primary mb-3">After</p>
+            <p class="text-slate-700 font-semibold text-sm leading-relaxed">"수업 첫 날부터 실무에 적용했고, 지금은 팀에서 AI 활용 가이드를 직접 만들어 공유하고 있어요." — 김**, 마케팅 팀장</p>
+          </div>
+        </div>
+
+        <div class="before-after-card grid md:grid-cols-2">
+          <div class="p-6 bg-slate-50 border-b md:border-b-0 md:border-r border-slate-100">
+            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Before</p>
+            <p class="text-slate-500 text-sm leading-relaxed">"보고서 한 편 쓰는데 반나절이 걸렸고, AI 결과물은 항상 어설프다고 느꼈어요."</p>
+          </div>
+          <div class="p-6 bg-rose-50">
+            <p class="text-[10px] font-black uppercase tracking-widest text-primary mb-3">After</p>
+            <p class="text-slate-700 font-semibold text-sm leading-relaxed">"이제 보고서 초안은 30분이면 끝납니다. 검수 기법 덕분에 완성도도 전보다 훨씬 높아졌어요." — 임**, PM</p>
+          </div>
+        </div>
+
+        <div class="before-after-card grid md:grid-cols-2">
+          <div class="p-6 bg-slate-50 border-b md:border-b-0 md:border-r border-slate-100">
+            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Before</p>
+            <p class="text-slate-500 text-sm leading-relaxed">"디자인 외주비가 부담이었고, 빠른 시안이 필요할 때마다 일정이 밀렸어요."</p>
+          </div>
+          <div class="p-6 bg-rose-50">
+            <p class="text-[10px] font-black uppercase tracking-widest text-primary mb-3">After</p>
+            <p class="text-slate-700 font-semibold text-sm leading-relaxed">"이제 1시간 안에 브랜드 시안을 직접 뽑아냅니다. 외주 의존도가 절반 이하로 줄었어요." — 한**, 1인 사업자</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ④ 말풍선 후기 (5개, 간결하게) -->
+  <section class="py-20 px-6" style="background: linear-gradient(180deg, #fdf6f0 0%, #faf4f8 100%);">
+    <div class="max-w-lg mx-auto">
+      <div class="text-center mb-12 reveal">
+        <p class="text-xs font-black uppercase tracking-[0.3em] text-primary mb-2">Real Voices</p>
+        <h2 class="text-2xl md:text-3xl font-black">수강생 생생 후기</h2>
+      </div>
+      <div class="space-y-8">
+
+        <div class="reveal">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center text-primary font-black text-xs shrink-0">서</div>
+            <div class="flex flex-col"><span class="text-xs font-bold text-slate-700">서**</span><span class="text-[10px] text-slate-400">팀장 · 금융권</span></div>
+            <span class="ml-auto shrink-0 text-[10px] font-bold text-slate-400 bg-white rounded-full px-2 py-0.5">지식의 압축</span>
+          </div>
+          <div class="text-yellow-400 text-xs mb-1 pl-10">★★★★★</div>
+          <div class="bubble ml-10"><p class="text-slate-700 text-sm leading-relaxed">보고서, 회의록, 강의 정리까지 이 수업 하나로 해결했어요. 긴 문서를 요약하는 기법은 지금도 매일 씁니다. <b>ROI가 가장 확실한 강의였어요.</b></p></div>
+        </div>
+
+        <div class="reveal">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center text-primary font-black text-xs shrink-0">정</div>
+            <div class="flex flex-col"><span class="text-xs font-bold text-slate-700">정**</span><span class="text-[10px] text-slate-400">콘텐츠 크리에이터</span></div>
+            <span class="ml-auto shrink-0 text-[10px] font-bold text-slate-400 bg-white rounded-full px-2 py-0.5">정보 큐레이션</span>
+          </div>
+          <div class="text-yellow-400 text-xs mb-1 pl-10">★★★★★</div>
+          <div class="bubble ml-10"><p class="text-slate-700 text-sm leading-relaxed">뉴스레터 리서치 시간이 절반 이하로 줄었어요. AI를 검색 도구가 아니라 <b>편집장처럼 활용</b>하고 있습니다.</p></div>
+        </div>
+
+        <div class="reveal">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center text-primary font-black text-xs shrink-0">최</div>
+            <div class="flex flex-col"><span class="text-xs font-bold text-slate-700">최**</span><span class="text-[10px] text-slate-400">프리랜서 디자이너</span></div>
+            <span class="ml-auto shrink-0 text-[10px] font-bold text-slate-400 bg-white rounded-full px-2 py-0.5">퍼스널 브랜딩</span>
+          </div>
+          <div class="text-yellow-400 text-xs mb-1 pl-10">★★★★★</div>
+          <div class="bubble ml-10"><p class="text-slate-700 text-sm leading-relaxed">강의 끝나고 링크드인 프로필을 전부 새로 썼어요. 자기소개서, 포트폴리오를 <b>한 번에 다듬을 수 있었습니다.</b></p></div>
+        </div>
+
+        <div class="reveal">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center text-primary font-black text-xs shrink-0">노</div>
+            <div class="flex flex-col"><span class="text-xs font-bold text-slate-700">노**</span><span class="text-[10px] text-slate-400">사업개발팀 · 제조업</span></div>
+            <span class="ml-auto shrink-0 text-[10px] font-bold text-slate-400 bg-white rounded-full px-2 py-0.5">종합 프로젝트</span>
+          </div>
+          <div class="text-yellow-400 text-xs mb-1 pl-10">★★★★★</div>
+          <div class="bubble ml-10"><p class="text-slate-700 text-sm leading-relaxed">마지막 수업에서 내 업무 AI 로드맵을 직접 설계했어요. <b>강의가 끝나도 혼자 계속 발전할 수 있는 방향</b>을 잡아줬습니다.</p></div>
+        </div>
+
+        <div class="reveal">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center text-primary font-black text-xs shrink-0">강</div>
+            <div class="flex flex-col"><span class="text-xs font-bold text-slate-700">강**</span><span class="text-[10px] text-slate-400">소상공인 · 온라인 쇼핑몰</span></div>
+            <span class="ml-auto shrink-0 text-[10px] font-bold text-slate-400 bg-white rounded-full px-2 py-0.5">멀티모달</span>
+          </div>
+          <div class="text-yellow-400 text-xs mb-1 pl-10">★★★★★</div>
+          <div class="bubble ml-10"><p class="text-slate-700 text-sm leading-relaxed">고객 응대 파이프라인을 직접 만들어봤는데 <b>생각보다 훨씬 쉽게 구현</b>할 수 있었습니다. 강의 밀도가 높아요.</p></div>
+        </div>
+
+        <p class="text-center text-[11px] text-slate-400 pt-2">*실제 수강생 후기 기준, 개인차가 있을 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ⑤ CTA -->
+  <section class="py-28 px-6" style="background:#0a0a0f;">
+    <div class="max-w-3xl mx-auto reveal">
+      <!-- 구분선 + 레이블 -->
+      <div class="flex items-center gap-6 mb-16">
+        <div class="flex-1 h-px bg-white/8"></div>
+        <span class="text-[10px] font-bold tracking-[0.4em] text-white/20 uppercase shrink-0">NcubeAdu</span>
+        <div class="flex-1 h-px bg-white/8"></div>
+      </div>
+
+      <!-- 본문 -->
+      <div class="text-center">
+        <h2 class="text-4xl md:text-5xl font-black text-white mb-8" style="letter-spacing:-0.02em; line-height:1.6;">
+          다음 변화는<br />
+          <span style="color:#e11d48;">당신의 이야기</span>입니다.
+        </h2>
+        <p class="text-white/40 text-sm leading-relaxed mb-14 max-w-md mx-auto">
+          지금 커리큘럼을 확인하고,<br />첫 걸음을 내딛으세요.
+        </p>
+
+        <!-- 버튼 2개 -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <a href="contact.html"
+             class="group inline-flex items-center gap-3 bg-white text-slate-900 font-bold px-8 py-4 rounded-full text-sm transition-all hover:bg-rose-50">
+            수강 문의하기
+            <span class="w-5 h-5 rounded-full bg-primary flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5.5 2.5 8 5l-2.5 2.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+          <a href="curriculum.html"
+             class="group inline-flex items-center gap-3 bg-white/10 hover:bg-white/20 text-white font-bold px-8 py-4 rounded-full text-sm transition-all border border-white/20 hover:border-white/40">
+            교육과정 먼저 보기
+            <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5.5 2.5 8 5l-2.5 2.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 하단 구분선 -->
+      <div class="flex items-center gap-6 mt-16">
+        <div class="flex-1 h-px bg-white/8"></div>
+        <div class="flex-1 h-px bg-white/8"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-white py-24 px-6 border-t border-white/5">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20 text-center md:text-left">
+        <div class="col-span-1 md:col-span-2">
+          <img src="img/logo.png" alt="NcubeAdu" style="height:120px; width:auto; margin-bottom:2rem; object-fit:contain;" />
+          <p class="text-slate-500 text-sm leading-relaxed max-w-sm mx-auto md:mx-0">단순 AI 툴 설명을 넘어선 실제적 성취를 약속합니다.<br />NcubeAdu는 당신의 비즈니스 리터러시를 완성하는 파트너입니다.</p>
+        </div>
+        <div>
+          <h4 class="text-white text-xs font-black uppercase tracking-widest mb-8">Platform</h4>
+          <nav class="flex flex-col gap-4 text-slate-500 text-sm font-medium">
+            <span class="text-slate-500 text-sm font-medium">About</span>
+            <span class="text-slate-500 text-sm font-medium">Curriculum</span>
+            <span class="text-slate-500 text-sm font-medium">Reviews</span>
+            <span class="text-slate-500 text-sm font-medium">Expert</span>
+          </nav>
+        </div>
+        <div>
+          <h4 class="text-white text-xs font-black uppercase tracking-widest mb-8">Support</h4>
+          <nav class="flex flex-col gap-4 text-slate-500 text-sm font-medium">
+            <span class="text-slate-500 text-sm font-medium">Consulting</span>
+            <span class="text-slate-500 text-sm font-medium">Terms of Service</span>
+            <span class="text-slate-500 text-sm font-medium">Privacy Policy</span>
+          </nav>
+        </div>
+      </div>
+      <div class="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+        <p class="text-[10px] font-bold text-slate-600 uppercase tracking-widest">© 2026 NcubeAdu. All rights reserved.</p>
+        <div class="flex gap-8 opacity-40">
+          <div class="w-8 h-8 rounded-full bg-white/10"></div>
+          <div class="w-8 h-8 rounded-full bg-white/10"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>NcubeAdu - FAQ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link href="css/stitch-custom.css" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#e11d48', 'primary-dark': '#be123c', secondary: '#4b5563', subtle: '#f9fafb' },
+          fontFamily: { sans: ['Inter', 'Noto Sans KR', 'sans-serif'] },
+        },
+      },
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+    * { font-family: 'Inter', 'Noto Sans KR', sans-serif; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+    .faq-body.open {
+      max-height: 300px;
+    }
+    .faq-icon {
+      transition: transform 0.3s ease;
+      font-size: 1.4rem;
+      line-height: 1;
+      color: #cbd5e1;
+    }
+    .faq-icon.open {
+      transform: rotate(45deg);
+      color: #e11d48;
+    }
+  </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LGYMYS92MC"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-LGYMYS92MC');
+    </script>
+</head>
+
+<body class="bg-white text-slate-900">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full bg-white z-50 border-b border-slate-100" style="height:120px; overflow:hidden;">
+    <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+      <a href="index.html" class="flex items-center" style="height:100%; overflow:hidden;">
+        <img src="img/logo.png" alt="NcubeAdu" style="height:100%; width:auto;"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <span class="text-xl font-black tracking-tight text-slate-900 hidden">NcubeAdu</span>
+      </a>
+      <div class="hidden md:flex items-center gap-10">
+        <a href="index.html"      class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors">소개</a>
+        <a href="curriculum.html" class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors">교육과정</a>
+        <a href="reviews.html"    class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors">수강후기</a>
+        <a href="faq.html"        class="text-sm font-semibold text-primary transition-colors">FAQ</a>
+        <a href="contact.html"    class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors">문의하기</a>
+      </div>
+      <button class="md:hidden p-2" id="mobileToggle" aria-label="메뉴 열기">
+        <span class="material-symbols-outlined" id="mobileToggleIcon">menu</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 모바일 메뉴 -->
+  <div id="mobileMenu" class="fixed top-0 left-0 w-full z-40 bg-white border-b border-slate-100 shadow-lg transition-all duration-300 ease-in-out" style="transform:translateY(-100%); padding-top:120px;">
+    <nav class="flex flex-col px-6 pb-6 gap-1">
+      <a href="index.html"      class="py-3 px-4 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">소개</a>
+      <a href="curriculum.html" class="py-3 px-4 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">교육과정</a>
+      <a href="reviews.html"    class="py-3 px-4 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">수강후기</a>
+      <a href="faq.html"        class="py-3 px-4 rounded-xl text-sm font-semibold text-primary bg-rose-50">FAQ</a>
+      <a href="contact.html"    class="py-3 px-4 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">문의하기</a>
+    </nav>
+  </div>
+
+  <!-- Hero -->
+  <section class="bg-slate-950 text-white text-center" style="padding-top:120px;">
+    <div class="max-w-2xl mx-auto px-6 py-20 reveal">
+      <h1 class="text-4xl md:text-5xl font-black leading-tight mb-4">
+        자주 묻는 <span class="text-primary">질문</span>
+      </h1>
+      <p class="text-slate-400 text-base leading-relaxed">
+        수강 전 궁금한 점을 미리 확인해보세요.<br />
+        더 궁금한 건 언제든지 문의해 주세요.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ 본문 -->
+  <section class="py-24 px-6 bg-white">
+    <div class="max-w-3xl mx-auto">
+
+      <!-- 카테고리: 수강 전 -->
+      <div class="mb-14 reveal">
+        <p class="text-xs font-black uppercase tracking-[0.3em] text-primary mb-6">수강 전</p>
+        <div class="space-y-3">
+
+          <div class="faq-item rounded-2xl border border-slate-100 overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-7 py-5 text-left bg-white hover:bg-slate-50 transition-colors">
+              <span class="text-sm font-bold text-slate-900">비개발자도 수강할 수 있나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body bg-slate-50 px-7">
+              <p class="text-sm text-slate-500 leading-relaxed py-5">네, 코딩이나 개발 지식이 전혀 없어도 수강 가능합니다. 모든 커리큘럼은 비개발자 직장인을 기준으로 설계되어 있으며, 실습도 실제 업무 시나리오 중심으로 구성되어 있습니다.</p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-slate-100 overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-7 py-5 text-left bg-white hover:bg-slate-50 transition-colors">
+              <span class="text-sm font-bold text-slate-900">전체 커리큘럼을 다 들어야 하나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body bg-slate-50 px-7">
+              <p class="text-sm text-slate-500 leading-relaxed py-5">아닙니다. 초급·중급·심화 과정으로 나뉘어 있어 현재 수준과 목적에 맞는 과정만 선택해서 수강할 수 있습니다. 어떤 과정이 맞는지 잘 모르시면 문의를 통해 상담해 드립니다.</p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-slate-100 overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-7 py-5 text-left bg-white hover:bg-slate-50 transition-colors">
+              <span class="text-sm font-bold text-slate-900">기업 단체 교육도 가능한가요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body bg-slate-50 px-7">
+              <p class="text-sm text-slate-500 leading-relaxed py-5">네, 기업 맞춤형 단체 교육을 운영하고 있습니다. 팀 규모, 업종, 목표에 따라 커리큘럼을 커스터마이징하여 제공합니다. 문의하기를 통해 상담 요청해 주세요.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 카테고리: 수업 방식 -->
+      <div class="mb-14 reveal">
+        <p class="text-xs font-black uppercase tracking-[0.3em] text-primary mb-6">수업 방식</p>
+        <div class="space-y-3">
+
+          <div class="faq-item rounded-2xl border border-slate-100 overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-7 py-5 text-left bg-white hover:bg-slate-50 transition-colors">
+              <span class="text-sm font-bold text-slate-900">수업은 어떤 방식으로 진행되나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body bg-slate-50 px-7">
+              <p class="text-sm text-slate-500 leading-relaxed py-5">온라인 또는 오프라인으로 진행되며, 단순 이론 설명이 아닌 실시간 실습 중심으로 구성됩니다. 자세한 일정과 형태는 문의하기를 통해 확인해 주세요.</p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-slate-100 overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-7 py-5 text-left bg-white hover:bg-slate-50 transition-colors">
+              <span class="text-sm font-bold text-slate-900">수강 후 복습 자료가 제공되나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body bg-slate-50 px-7">
+              <p class="text-sm text-slate-500 leading-relaxed py-5">네, 수업에서 다룬 핵심 내용을 정리한 교안과 실습 파일을 수강생에게 제공합니다. 강의 내용을 언제든지 다시 참고할 수 있도록 구성되어 있습니다.</p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-slate-100 overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-7 py-5 text-left bg-white hover:bg-slate-50 transition-colors">
+              <span class="text-sm font-bold text-slate-900">수강 중 질문은 어떻게 하나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body bg-slate-50 px-7">
+              <p class="text-sm text-slate-500 leading-relaxed py-5">수업 중 실시간으로 질문할 수 있으며, 수업 후에도 별도 채널을 통해 강사에게 질문을 남길 수 있습니다. 수강생 모두가 충분히 이해하고 넘어갈 수 있도록 지원합니다.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 카테고리: 비용 및 환불 -->
+      <div class="reveal">
+        <p class="text-xs font-black uppercase tracking-[0.3em] text-primary mb-6">비용 및 환불</p>
+        <div class="space-y-3">
+
+          <div class="faq-item rounded-2xl border border-slate-100 overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-7 py-5 text-left bg-white hover:bg-slate-50 transition-colors">
+              <span class="text-sm font-bold text-slate-900">수강료는 어떻게 되나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body bg-slate-50 px-7">
+              <p class="text-sm text-slate-500 leading-relaxed py-5">수강료는 선택한 과정과 인원에 따라 다릅니다. 정확한 비용은 문의하기를 통해 안내해 드리고 있습니다.</p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-slate-100 overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-7 py-5 text-left bg-white hover:bg-slate-50 transition-colors">
+              <span class="text-sm font-bold text-slate-900">환불 규정이 어떻게 되나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body bg-slate-50 px-7">
+              <p class="text-sm text-slate-500 leading-relaxed py-5">수강 시작 전 취소 시 전액 환불이 가능합니다. 수강 시작 후에는 진행된 수업 비율에 따라 환불이 처리됩니다. 자세한 환불 정책은 문의를 통해 확인해 주세요.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 하단 CTA -->
+      <div class="mt-20 text-center reveal">
+        <div class="bg-slate-950 rounded-3xl px-8 py-12">
+          <p class="text-white/40 text-xs font-bold tracking-[0.3em] uppercase mb-4">Still Have Questions?</p>
+          <h3 class="text-2xl font-black text-white mb-3">원하는 답을 찾지 못하셨나요?</h3>
+          <p class="text-slate-400 text-sm mb-8">직접 문의해 주시면 빠르게 답변드립니다.</p>
+          <a href="contact.html"
+             class="group inline-flex items-center gap-3 bg-white text-slate-900 font-bold px-8 py-4 rounded-full text-sm transition-all hover:bg-rose-50">
+            문의하러 가기
+            <span class="w-5 h-5 rounded-full bg-primary flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5.5 2.5 8 5l-2.5 2.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-white py-24 px-6 border-t border-white/5">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20 text-center md:text-left">
+        <div class="col-span-1 md:col-span-2">
+          <img src="img/logo.png" alt="NcubeAdu" style="height:120px; width:auto; margin-bottom:2rem; object-fit:contain;" />
+          <p class="text-slate-500 text-sm leading-relaxed max-w-sm mx-auto md:mx-0">
+            단순 AI 툴 설명을 넘어선 실제적 성취를 약속합니다.<br />
+            NcubeAdu는 당신의 비즈니스 리터러시를 완성하는 파트너입니다.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white text-xs font-black uppercase tracking-widest mb-8">Platform</h4>
+          <nav class="flex flex-col gap-4">
+            <span class="text-slate-500 text-sm font-medium">About</span>
+            <span class="text-slate-500 text-sm font-medium">Curriculum</span>
+            <span class="text-slate-500 text-sm font-medium">Reviews</span>
+            <span class="text-slate-500 text-sm font-medium">Expert</span>
+          </nav>
+        </div>
+        <div>
+          <h4 class="text-white text-xs font-black uppercase tracking-widest mb-8">Support</h4>
+          <nav class="flex flex-col gap-4">
+            <span class="text-slate-500 text-sm font-medium">Consulting</span>
+            <span class="text-slate-500 text-sm font-medium">Terms of Service</span>
+            <span class="text-slate-500 text-sm font-medium">Privacy Policy</span>
+          </nav>
+        </div>
+      </div>
+      <div class="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+        <p class="text-[10px] font-bold text-slate-600 uppercase tracking-widest">© 2026 NcubeAdu. All rights reserved.</p>
+        <div class="flex gap-8 opacity-40">
+          <div class="w-8 h-8 rounded-full bg-white/10"></div>
+          <div class="w-8 h-8 rounded-full bg-white/10"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const body = item.querySelector('.faq-body');
+      const icon = btn.querySelector('.faq-icon');
+      const isOpen = body.classList.contains('open');
+
+      document.querySelectorAll('.faq-item').forEach(el => {
+        el.querySelector('.faq-body').classList.remove('open');
+        el.querySelector('.faq-icon').classList.remove('open');
+        el.querySelector('.faq-icon').textContent = '+';
+      });
+
+      if (!isOpen) {
+        body.classList.add('open');
+        icon.classList.add('open');
+        icon.textContent = '+';
+      }
+    }
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>

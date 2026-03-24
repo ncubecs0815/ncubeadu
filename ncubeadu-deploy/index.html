@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>NcubeAdu - 진짜 실력을 키우는 AI 교육</title>
+  <!-- SEO & SNS 공유 미리보기 (OG 태그) -->
+  <meta name="description" content="시니어·입문자를 위한 AI 실전 교육. ChatGPT부터 이미지 생성AI까지, 12강으로 완성하는 나만의 AI 활용법. 진짜 실력을 키우는 NcubeAdu." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ncubeadu.netlify.app/" />
+  <meta property="og:title" content="NcubeAdu — 진짜 실력을 키우는 AI 교육" />
+  <meta property="og:description" content="시니어·입문자를 위한 AI 실전 교육. ChatGPT부터 이미지 생성AI까지, 12강으로 완성하는 나만의 AI 활용법." />
+  <meta property="og:site_name" content="NcubeAdu" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NcubeAdu — 진짜 실력을 키우는 AI 교육" />
+  <meta name="twitter:description" content="시니어·입문자를 위한 AI 실전 교육. 12강으로 완성하는 나만의 AI 활용법." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <link href="css/stitch-custom.css" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#e11d48',
+            'primary-dark': '#be123c',
+            secondary: '#4b5563',
+            subtle: '#f9fafb',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LGYMYS92MC"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-LGYMYS92MC');
+    </script>
+</head>
+
+<body class="bg-white text-slate-900">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full bg-white z-50 border-b border-slate-100" style="height:120px; overflow:hidden;">
+    <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+      <a href="index.html" class="flex items-center" style="height:100%; overflow:hidden;">
+        <img src="img/logo.png" alt="NcubeAdu" style="height:100%; width:auto;"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <span class="text-xl font-black tracking-tight text-slate-900 hidden">NcubeAdu</span>
+      </a>
+      <div class="hidden md:flex items-center gap-10">
+        <a href="index.html" class="text-sm font-semibold text-primary transition-colors">소개</a>
+        <a href="curriculum.html" class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors">교육과정</a>
+        <a href="reviews.html" class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors">수강후기</a>
+        <a href="faq.html" class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors">FAQ</a>
+        <a href="contact.html" class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors">문의하기</a>
+      </div>
+      <button class="md:hidden p-2" id="mobileToggle" aria-label="메뉴 열기">
+        <span class="material-symbols-outlined" id="mobileToggleIcon">menu</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 모바일 메뉴 패널 -->
+  <div id="mobileMenu"
+       class="fixed top-0 left-0 w-full z-40 bg-white border-b border-slate-100 shadow-lg
+              transition-all duration-300 ease-in-out"
+       style="transform:translateY(-100%); padding-top:120px;">
+    <nav class="flex flex-col px-6 pb-6 gap-1">
+      <a href="index.html"      class="py-3 px-4 rounded-xl text-sm font-semibold text-primary bg-rose-50">소개</a>
+      <a href="curriculum.html" class="py-3 px-4 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">교육과정</a>
+      <a href="reviews.html"    class="py-3 px-4 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">수강후기</a>
+            <a href="faq.html"        class="py-3 px-4 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">FAQ</a>
+      <a href="contact.html"    class="py-3 px-4 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">문의하기</a>
+    </nav>
+  </div>
+
+  <!-- Hero Section: Background Image with Center Alignment -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden" style="padding-top:120px;">
+    <!-- Background Layer -->
+    <div class="absolute inset-0 z-0">
+      <img src="img/hero_ai.png" alt="Hero Background" class="w-full h-full object-cover">
+      <!-- Dark Overlay -->
+      <div class="absolute inset-0 bg-slate-900/70 backdrop-blur-[2px]"></div>
+    </div>
+
+    <!-- Content Layer -->
+    <div class="relative z-10 max-w-5xl mx-auto px-6 text-center reveal">
+      <div
+        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md mb-8">
+        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+        <span class="text-xs font-bold text-white/90 tracking-widest uppercase">Premium AI Education</span>
+      </div>
+
+      <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-10" style="line-height: 1.7 !important;">
+        가짜 AI 교육에 속지 마세요.<br />진짜 실력을 키워드립니다.
+      </h1>
+
+      <p class="text-lg md:text-xl text-slate-200 mb-12 max-w-3xl mx-auto leading-relaxed opacity-90">
+        단순 AI 툴에 대한 설명이 아닌 실제 활용과<br class="hidden md:block" /> 이를 통한 AI 리터러시 교육 서비스를 제공합니다.
+      </p>
+
+      <!-- Buttons Removed as requested -->
+
+      <div class="mt-20 pt-10 border-t border-white/10 grid grid-cols-2 md:grid-cols-2 gap-10 max-w-md mx-auto">
+        <div>
+          <p class="text-3xl font-black text-primary mb-2">98%</p>
+          <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">수강생 만족도</p>
+        </div>
+        <div>
+          <p class="text-3xl font-black text-white mb-2">95%</p>
+          <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">실무 적용률</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Action Menu & Back to Top -->
+  <div class="fixed bottom-8 right-8 z-[100] flex flex-col items-end gap-4">
+    <!-- Sliding Menu Content: Fixed right alignment -->
+    <div id="floating-menu"
+      class="hidden flex flex-col gap-2 mb-2 translate-y-4 opacity-0 transition-all duration-300" style="width:176px;">
+      <a href="#contact"
+        class="w-full px-6 py-3 bg-white text-slate-900 shadow-xl rounded-2xl font-bold text-sm hover:bg-slate-50 border border-slate-100 flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-lg">edit_note</span> 상담 신청하기
+      </a>
+      <a href="#"
+        class="w-full px-6 py-3 bg-white text-slate-900 shadow-xl rounded-2xl font-bold text-sm hover:bg-slate-50 border border-slate-100 flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-lg">mail</span> 뉴스 구독
+      </a>
+    </div>
+
+    <!-- Main FAB Button -->
+    <button id="fab-toggle"
+      class="w-14 h-14 bg-primary text-white rounded-full shadow-2xl shadow-rose-500/40 flex items-center justify-center hover:scale-110 active:scale-95 transition-all">
+      <span class="material-symbols-outlined text-2xl font-bold">more_horiz</span>
+    </button>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top"
+      class="w-14 h-14 bg-white text-slate-400 rounded-full shadow-xl border border-slate-100 flex items-center justify-center hover:text-primary transition-all opacity-0 pointer-events-none">
+      <span class="material-symbols-outlined text-2xl">expand_less</span>
+    </button>
+  </div>
+
+  <!-- Trust Bar -->
+  <section class="py-16 bg-white border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-12">Partnerships & Trust</p>
+      <div class="flex flex-wrap justify-center gap-x-24 gap-y-10 opacity-40 grayscale saturate-0">
+        <span class="text-xl font-extrabold text-slate-900 tracking-tighter">신세계</span>
+        <span class="text-2xl font-black text-slate-900 tracking-tighter">넥스페리움</span>
+        <span class="text-2xl font-bold text-slate-900 tracking-tight">Twinnr</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section class="py-24 px-6 bg-slate-50">
+    <div class="max-w-4xl mx-auto text-center reveal">
+      <h2 class="text-sm font-bold text-primary uppercase tracking-[0.2em] mb-4">NcubeAdu Philosophy</h2>
+      <h3 class="text-3xl md:text-4xl font-extrabold mb-10 text-slate-900 leading-tight">본질에 집중하는 실전 지향적 교육</h3>
+      <p class="text-lg text-slate-500 leading-relaxed mb-16 max-w-2xl mx-auto">
+        급변하는 AI 기술을 누구나 이해하기 쉽게 친절히 안내하며,<br />실무에서 효과적으로 활용하여 비즈니스의 격을 높이도록 돕겠습니다.
+      </p>
+      <div class="grid md:grid-cols-3 gap-8 text-left">
+        <div class="p-10 commercial-card bg-white">
+          <div
+            class="w-12 h-12 rounded-xl bg-rose-50 border border-rose-100 text-primary flex items-center justify-center mb-8">
+            <span class="material-symbols-outlined">verified</span>
+          </div>
+          <h4 class="text-lg font-bold mb-4 text-slate-900">검증된 방법론</h4>
+          <p class="text-sm text-slate-500 leading-relaxed">수천 번의 실무 사례를 통해 다듬어진 독자적인 커리큘럼</p>
+        </div>
+        <div class="p-10 commercial-card bg-white">
+          <div
+            class="w-12 h-12 rounded-xl bg-rose-50 border border-rose-100 text-primary flex items-center justify-center mb-8">
+            <span class="material-symbols-outlined">analytics</span>
+          </div>
+          <h4 class="text-lg font-bold mb-4 text-slate-900">데이터 기반 설계</h4>
+          <p class="text-sm text-slate-500 leading-relaxed">현업에서 가장 필요로 하는 기술 스택만을 선별</p>
+        </div>
+        <div class="p-10 commercial-card bg-white">
+          <div
+            class="w-12 h-12 rounded-xl bg-rose-50 border border-rose-100 text-primary flex items-center justify-center mb-8">
+            <span class="material-symbols-outlined">groups</span>
+          </div>
+          <h4 class="text-lg font-bold mb-4 text-slate-900">전문가 멘토링</h4>
+          <p class="text-sm text-slate-500 leading-relaxed">실시간 피드백이 가능한 소수 정예 클래스 운영</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curriculum Grid -->
+  <div id="curriculum-container" class="bg-white py-24 px-6"></div>
+
+  <!-- Founder Section: Full-Background Re-design -->
+  <section id="founder" class="relative min-h-[80vh] flex items-center justify-center overflow-hidden py-24">
+    <!-- Background Image -->
+    <div class="absolute inset-0 z-0">
+      <img src="img/founder_ai.png" alt="Founder Visual" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-slate-900/70 backdrop-blur-[2px]"></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-6 relative z-10 text-center text-white reveal">
+      <p class="text-primary font-bold text-sm tracking-[0.3em] uppercase mb-6">The Leadership</p>
+      <h2 class="text-4xl md:text-5xl font-extrabold mb-10" style="line-height: 1.7 !important;">
+        신뢰할 수 있는 전문가가<br />격이 다른 교육을 약속합니다.
+      </h2>
+
+      <div class="grid grid-cols-2 gap-12 mb-16 max-w-lg mx-auto border-y border-white/10 py-10">
+        <div>
+          <p class="text-4xl font-black text-primary mb-2">10년+</p>
+          <p class="text-[10px] font-bold text-white/60 uppercase tracking-widest text-sm">Education Exp</p>
+        </div>
+        <div>
+          <p class="text-4xl font-black text-primary mb-2">5,000명+</p>
+          <p class="text-[10px] font-bold text-white/60 uppercase tracking-widest text-sm">Total Alumni</p>
+        </div>
+      </div>
+
+      <ul class="space-y-6 text-lg font-medium text-white/90 inline-block text-left">
+        <li class="flex items-center gap-4">
+          <span class="w-1.5 h-1.5 bg-primary rounded-full"></span> NcubeAdu 대표 연구소장
+        </li>
+        <li class="flex items-center gap-4">
+          <span class="w-1.5 h-1.5 bg-primary rounded-full"></span> 신세계, 넥스페리움 등 주요 파트너 AI 교육 전담
+        </li>
+        <li class="flex items-center gap-4">
+          <span class="w-1.5 h-1.5 bg-primary rounded-full"></span> 국내 주요 대학교 IT/AI 특강 강사 및 자문
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <div id="pricing-container" class="bg-white py-24 px-6"></div>
+
+  <!-- Footer: Re-designed for balance -->
+  <footer class="bg-slate-950 text-white py-24 px-6 border-t border-white/5">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20 text-center md:text-left">
+        <div class="col-span-1 md:col-span-2">
+          <img src="img/logo.png" alt="NcubeAdu" style="height:120px; width:auto; margin-bottom:2rem; object-fit:contain;" />
+          <p class="text-slate-500 text-sm leading-relaxed max-w-sm mx-auto md:mx-0">
+            단순 AI 툴 설명을 넘어선 실제적 성취를 약속합니다.<br />
+            NcubeAdu는 당신의 비즈니스 리터러시를 완성하는 파트너입니다.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white text-xs font-black uppercase tracking-widest mb-8">Platform</h4>
+          <nav class="flex flex-col gap-4 text-slate-500 text-sm font-medium">
+            <span class="text-slate-500 text-sm font-medium">About</span>
+            <span class="text-slate-500 text-sm font-medium">Curriculum</span>
+            <span class="text-slate-500 text-sm font-medium">Expert</span>
+          </nav>
+        </div>
+        <div>
+          <h4 class="text-white text-xs font-black uppercase tracking-widest mb-8">Support</h4>
+          <nav class="flex flex-col gap-4 text-slate-500 text-sm font-medium">
+            <span class="text-slate-500 text-sm font-medium">Consulting</span>
+            <span class="text-slate-500 text-sm font-medium">Terms of Service</span>
+            <span class="text-slate-500 text-sm font-medium">Privacy Policy</span>
+          </nav>
+        </div>
+      </div>
+      <div class="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+        <p class="text-[10px] font-bold text-slate-600 uppercase tracking-widest">
+          © 2026 NcubeAdu. All rights reserved.
+        </p>
+        <div class="flex gap-8 opacity-40">
+          <div class="w-8 h-8 rounded-full bg-white/10"></div>
+          <div class="w-8 h-8 rounded-full bg-white/10"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="js/stitch-sections.js"></script>
+  <script src="js/stitch-main.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
